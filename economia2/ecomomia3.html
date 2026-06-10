@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>economia</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fff9e6;
+            font-family: 'Comic Neue', 'Patrick Hand', cursive;
+            padding: 30px 20px;
+            line-height: 1.7;
+        }
+
+        .ventana-principal {
+            background-color: #ffffff;
+            border: 3px solid #222;
+            border-radius: 12px;
+            max-width: 1000px;
+            margin: 0 auto;
+            box-shadow: 8px 8px 18px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .barra-superior {
+            background: linear-gradient(90deg, #ff6b6b, #ee5a24);
+            color: white;
+            border-bottom: 3px solid #222;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .botones-ventana span {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 2px solid white;
+            border-radius: 4px;
+            margin-left: 8px;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .contenido-pagina {
+            padding: 30px;
+            font-size: 19px;
+        }
+
+        .texto-negrita {
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .texto-cursiva {
+            font-style: italic;
+            color: #2d3436;
+        }
+
+        .texto-negrita-cursiva {
+            font-weight: bold;
+            font-style: italic;
+            color: #c2185b;
+            font-size: 21px;
+        }
+
+        .recuadro-texto {
+            background-color: #fff3cd;
+            border: 3px dashed #f39c12;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 4px 4px 10px rgba(243, 156, 18, 0.15);
+        }
+
+        /* 🖼️ IMAGENES JUSTAS UNA AL LADO DE OTRA */
+        .recuadro-imagenes {
+            display: flex;
+            width: 100%;
+            gap: 15px;
+            margin: 25px 0;
+            padding: 0;
+        }
+
+        .cuadro-imagen {
+            width: 50%;
+            margin: 0;
+            padding: 0;
+            border: 3px solid #0097e6;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #e8f4f8;
+        }
+
+        .cuadro-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 🎵 AUDIO CORREGIDO */
+        .seccion-audio {
+            background-color: #e8f5e9;
+            border: 3px solid #2ecc71;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 30px 0;
+            box-shadow: 4px 4px 10px rgba(46, 204, 113, 0.15);
+        }
+
+        .titulo-audio {
+            font-size: 22px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        /* 🔙 BOTÓN REGRESO CORREGIDO */
+        .boton-regreso {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #d32f2f, #b71c1c);
+            transition: all 0.3s ease;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .boton-regreso:hover {
+            background: linear-gradient(90deg, #b71c1c, #d32f2f);
+            transform: translateY(-3px);
+        }
+
+        .flecha-regreso {
+            font-size: 26px;
+            margin-right: 10px;
+        }
+
+        /* 📱 PARA CELULAR */
+        @media (max-width: 600px) {
+            .recuadro-imagenes {
+                flex-direction: column;
+            }
+            .cuadro-imagen {
+                width: 100%;
+                height: 220px;
+            }
+        }
+    </style>
+
+  
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="ventana-principal">
+
+        <div class="barra-superior">
+            <span>economia</span>
+            <div class="botones-ventana">
+                <span>▭</span>
+                <span>□</span>
+                <span>✕</span>
+            </div>
+        </div>
+
+        <div class="contenido-pagina">
+
+            <div class="recuadro-texto">
+                <p>
+                    <span class="texto-negrita-cursiva">La economía de la comunidad</span>
+                    La caña de azúcar es la principal fuente de trabajo para las familias de la comunidad. Desde la siembra hasta la cosecha y el procesamiento, da empleo a cientos de personas, permitiendo que tengan recursos para su sustento y el de sus seres queridos.
+                    Todo lo que se produce a partir de la caña se vende y comercializa, lo que hace que circule el dinero, se mantengan los negocios y se impulsen otras actividades productivas de la zona, convirtiéndose en el eje central de la actividad económica.
+                    Para concluir, podemos decir que Luis Echeverría Álvarez es una comunidad llena de riqueza y valor. Su historia nos cuenta cómo surgió y se formó, mientras que su realidad actual nos demuestra que es una zona próspera y activa. La caña de azúcar y las actividades derivadas de ella son el motor que impulsa su economía, generando trabajo, ingresos y desarrollo para todos. Pero lo más valioso de esta comunidad es su gente: personas trabajadoras, unidas y orgullosas de sus raíces, que han sabido sacar adelante su hogar y construir un lugar lleno de vida, progreso y bienestar.
+                </p>
+            </div>
+
+          
+            <div class="recuadro-imagenes">
+                <div class="cuadro-imagen">
+                    <img src="img1.jpeg" alt="Actividades económicas">
+                </div>
+                <div class="cuadro-imagen">
+                    <img src="img2.jpeg" alt="Productos locales">
+                </div>
+            </div>
+
+           
+            <div class="seccion-audio">
+                <h3 class="titulo-audio">🎵 Escucha la información:</h3>
+                <audio controls>
+                    <source src="audio.mpeg" type="audio/mpeg">
+                    Tu navegador no soporta el audio.
+                
+            </div>
+
+            
+           <a href="../index/index.html" class="boton-regreso">
+                <span class="flecha-regreso">⬅</span>
+                Regresar al menú principal
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

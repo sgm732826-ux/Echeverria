@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lugares</title>
+
+    <!-- 🎨 ESTILOS DISEÑADOS TAL COMO LO PEDISTE -->
+    <style>
+        /* Configuración general de toda la página */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fef2f2; /* Fondo general de la página, tono clarito que resalta los recuadros */
+            font-family: 'Comic Neue', 'Patrick Hand', cursive;
+            padding: 30px 20px;
+            line-height: 1.6;
+        }
+
+        /* 🪟 VENTANA PRINCIPAL */
+        .ventana-principal {
+            background-color: #ffffff;
+            border: 3px solid #222;
+            border-radius: 12px;
+            max-width: 1000px;
+            margin: 0 auto;
+            box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        /* Barra superior de la ventana */
+        .barra-superior {
+            background-color: #f8f8f8;
+            border-bottom: 3px solid #222;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .botones-ventana span {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border: 2px solid #222;
+            border-radius: 3px;
+            margin-left: 6px;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+        }
+
+        .contenido-general {
+            padding: 25px;
+            font-size: 19px;
+        }
+
+        /* 📦 ESTILO DE LOS CONTENEDORES - TAL COMO LO PEDISTE */
+        .contenedor-seccion {
+            background-color: #ffffff; /* Fondo blanco */
+            border: 4px solid #d32f2f; /* Orilla ROJA y GRUESA */
+            border-radius: 15px; /* Esquinas redondeadas para que se vea bonito */
+            padding: 22px; /* Espacio por dentro */
+            margin: 28px 0; /* Espacio por fuera, separación entre secciones */
+            box-shadow: 5px 5px 12px rgba(211, 47, 47, 0.18); /* Sombra con tono rojizo que resalta */
+            transition: transform 0.3s ease; /* Efecto bonito al pasar el ratón */
+        }
+
+        /* Efecto llamativo: se levanta un poquito cuando pasas el ratón */
+        .contenedor-seccion:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 📌 Títulos de cada sección */
+        .contenedor-seccion h3 {
+            color: #d32f2f; /* Color rojo para que combine con el borde */
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #f1aeb5; /* Línea punteada clarita debajo del título */
+        }
+
+        /* 📷 Estilo para los bloques de texto e imagen */
+        .bloque-contenido {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap; /* Para que se acomode bien en celulares */
+        }
+
+        .imagen-lugar {
+            width: 300px;
+            height: 220px;
+            border: 3px solid #333;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* 🎥 Estilo para el video */
+        .contenedor-video video {
+            width: 100%;
+            height: 320px;
+            border: 3px solid #333;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* 📚 Estilo especial para el contenedor de fuentes */
+        .contenedor-fuentes {
+            border-style: dashed; /* Borde punteado para que se distinga */
+            background-color: #fff8f8; /* Fondo blancito con tono muy clarito */
+        }
+
+        /* 🔙 Estilo para el botón de regreso */
+        .boton-regreso {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #d32f2f;
+            text-decoration: none;
+            padding: 12px 20px;
+            border: 3px solid #d32f2f;
+            border-radius: 10px;
+            background-color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .boton-regreso:hover {
+            background-color: #d32f2f;
+            color: #ffffff;
+        }
+
+        .flecha-regreso {
+            font-size: 26px;
+            margin-right: 10px;
+        }
+
+        /* 📱 Ajuste para que se vea bien en celulares */
+        @media (max-width: 600px) {
+            .bloque-contenido {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .imagen-lugar {
+                width: 100%;
+                height: auto;
+            }
+            .contenedor-video video {
+                height: 220px;
+            }
+        }
+    </style>
+
+    <!-- Fuente de letra que parece escrita a mano -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 🪟 VENTANA PRINCIPAL -->
+    <div class="ventana-principal">
+
+        <!-- Barra superior -->
+        <div class="barra-superior">
+            <span>lugares</span>
+            <div class="botones-ventana">
+                <span>▭</span>
+                <span>□</span>
+                <span>✕</span>
+            </div>
+        </div>
+
+        <div class="contenido-general">
+
+            <!-- 📝 TEXTO DE INTRODUCCIÓN -->
+            <p style="font-size: 21px; margin-bottom: 25px; text-align: justify;">
+                La comunidad de Luis Echeverría Álvarez, cuenta con espacios educativos y pequeños negocios muy importantes que forman parte de su desarrollo y crecimiento. A continuación te presentamos los lugares más relevantes:
+            </p>
+
+            <!-- 📦 CONTENEDOR 1: JARDÍN DE NIÑOS -->
+            <div class="contenedor-seccion">
+                <h3>🏫  Jardín de Niños; voces de primavera.</h3>
+                <div class="bloque-contenido">
+                    <div>
+                        <p>
+                            El jardín de niños es el primer paso en la educación de los pequeños, un lugar pensado especialmente para que aprendan, jueguen y crezcan felices. Aquí los niños desarrollan sus primeras habilidades, aprenden a convivir con otros compañeros, a compartir y a expresar lo que sienten.
+                            <br><br>
+                            Cuenta con amplias aulas decoradas con colores alegres y materiales didácticos, patios grandes para correr y jugar, y todo lo necesario para que su estancia sea segura y divertida. Los maestros son personas muy preparadas y cariñosas, que guían a los niños con paciencia y amor, enseñándoles los primeros conocimientos a través de juegos, canciones y actividades creativas.
+                        </p>
+                    </div>
+                    <img src="img6.jpeg" width="80%>
+                </div>
+            </div>
+
+            <!-- 📦 CONTENEDOR 2: ESCUELA PRIMARIA -->
+            <div class="contenedor-seccion">
+                <h3>🏫 Escuela Primaria; Lic. Alfredo V. Bonfil.</h3>
+                <div class="bloque-contenido">
+                    <img src="img8.jpeg" width="80%>
+                    <div>
+                        <p>
+                            La escuela primaria es la etapa fundamental de la educación, donde los niños consolidan sus conocimientos y comienzan a desarrollar habilidades más complejas que les servirán para toda la vida. Es el lugar donde aprenden a leer, escribir, realizar operaciones matemáticas, conocer la historia, la geografía, las ciencias y mucho más, descubriendo poco a poco el mundo que nos rodea.
+                            <br><br>
+                            Cuenta con aulas amplias, bien iluminadas y equipadas con todo el material necesario para el aprendizaje, además de patios, canchas deportivas y espacios diseñados para el descanso y la recreación. Aquí no solo se aprende lo académico, sino también valores importantes como el respeto, la responsabilidad, la solidaridad, la amistad y el trabajo en equipo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+			
+			
+			
+			
+			
+            <div class="contenedor-seccion">
+                <h3>🏫 Capilla; San Rafael Guizar y Valencia.</h3>
+                <div class="bloque-contenido">
+                    <img src="img10.jpeg" width="80%>
+                    <div>
+                        <p>
+                            Capilla San Rafael Guizar y Valencia: Un refugio de fe y claridad.Bienvenidos a este espacio sagrado dedicado al "Obispo de los pobres". Inspirados por el testimonio de San Rafael, quien recorrió caminos difíciles llevando consuelo, sacramentos y ayuda material a los más necesitados, esta capilla abre sus puertas como un remanso de paz. Aquí te invitamos a encontrarte con Dios, a renovar tu fe y a encender en tu corazón el deseo de servir al prójimo con alegría.¡Pasa, reza y llénate de su luz!.
+                            <br><br>
+                            
+                        </p>
+                    </div>
+                </div>
+            </div>
+			
+			
+			
+			
+			
+			 <div class="contenedor-seccion">
+                <h3>🏫 Casa de salud de Luís Echeverría Álvarez.</h3>
+                <div class="bloque-contenido">
+                    <img src="img9.jpeg" width="80%>
+                    <div>
+                        <p>
+                            Casa de Salud Comunitaria
+                            Centro de atención primaria dedicado a la prevención, diagnóstico oportuno y cuidado de la salud de los habitantes de nuestra comunidad. Con un enfoque preventivo y solidario, este espacio funciona como el primer eslabón para el bienestar social, ofreciendo servicios básicos de salud, orientación médica y campañas de vacunación y nutrición para asegurar una vida digna y saludable para todos.
+                            <br><br>
+                            
+                        </p>
+                    </div>
+                </div>
+            </div>
+			
+			
+			
+			
+			
+			 <div class="contenedor-seccion">
+                <h3>🏫 Domo de Luís Echeverría Álvarez.</h3>
+                <div class="bloque-contenido">
+                    <img src="img7.jpeg" width="80%">
+                    <div>
+                        <p>
+                            Nuestro Domo: Un espacio para encontrarnos, crecer y compartir.
+                            Este domo es el nuevo corazón de nuestra comunidad. Un techo fuerte que nos protege del sol y de la lluvia, diseñado para que las familias, los jóvenes y los niños tengan un lugar digno donde reunirse. Aquí se construirán grandes recuerdos: será el escenario de torneos deportivos, fiestas patronales, asambleas y eventos culturales. ¡Un espacio que une a nuestra gente y llena de vida a nuestra localidad!
+						
+                            <br><br>
+                            
+                        </p>
+                    </div>
+                </div>
+            </div>
+			
+			
+			
+			
+			 <div class="contenedor-seccion">
+                <h3>🏫 Venta de masa; Mis tres tesoros.</h3>
+                <div class="bloque-contenido">
+                    <img src="masa.png" width="80%">
+                    <div>
+                        <p>
+                            Es un establecimiento dedicado a la elaboración y comercialización de masa de maíz, producto básico y esencial en la alimentación de las familias de la comunidad. Se encarga de preparar este alimento siguiendo los procesos tradicionales, para ponerlo a disposición de los vecinos, negocios locales y personas que lo necesitan para su consumo diario o para la elaboración de otros platillos.
+                            <br><br>
+                            
+                        </p>
+                    </div>
+                </div>
+            </div>
+			
+			
+			
+			
+			
+			
+			 <div class="contenedor-seccion">
+                <h3>🏫 venta de carne de cochino.</h3>
+                <div class="bloque-contenido">
+                    <img src="img4.jpeg" width="80%">
+                    <div>
+                        <p>
+                            Carne de cerdo fresca y de primera. 🐖✨
+                            Se distinguen por ofrecerte cortes limpios, frescos y con el sabor tradicional que buscas. Aquí encuentras calidad, kilos completos y una atención amable. Todo listo para tus guisados diarios o las fiestas de la comunidad.
+                            ¡El verdadero sabor de la carne de cochino está aquí!
+                            <br><br>
+                            
+                        </p>
+                    </div>
+                </div>
+            </div>
+			
+			
+			
+			
+			
+			
+			
+			 <div class="contenedor-seccion">
+                <h3>🏫 Comida corrida;La mosada.</h3>
+                <div class="bloque-contenido">
+                    <img src="img3.jpeg" width="80%">
+                    <div>
+                        <p>
+                            ​¡El verdadero sazón te espera en Puesto de Comida "La Mosada"! 🌮🔥
+                             Si buscas comida rica, bien servida y con ese toque casero que alegra el día, ¡ya nos encontraste! En La Mosada preparamos los antojos más deliciosos de la zona con ingredientes frescos, tortillas calientitas y las salsas que no pueden faltar. Ven con tu familia o amigos a disfrutar de un desayuno o comida inolvidable. Aquí te atendemos con la calidez y el sabor que nos distingue.
+                             ✨ ¡Déjate consentir en La Mosada y buen provecho!
+                            <br><br>
+                            
+                        </p>
+                    </div>
+                </div>
+            </div>
+			
+			
+			
+			
+			
+	
+            <!-- 📦 CONTENEDOR 4: DESPEDIDA -->
+            <div class="contenedor-seccion">
+                <p style="text-align: center; font-size: 20px; font-weight: 500;">
+                    Estos fueron algunos de los lugares de interés más importantes de la comunidad de Luis Echeverría Álvarez.
+                </p>
+            </div>
+
+          
+            <!-- 🔙 BOTÓN DE REGRESO -->
+           <a href="../index/index.html" class="boton-regreso">
+                <span class="flecha-regreso">⬅</span>
+                Regresar al menú principal
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>
